@@ -5,6 +5,7 @@
 """
 
 from functions import (
+    multiples_of_five,
     negative_indices,
 )
 from matrix import create_auto, create_manual, print_matrix, read_int
@@ -73,7 +74,13 @@ def show_negative_indices(matrix):
 
 def show_multiples_of_five(matrix):
     """Функция 5: вывод элементов, кратных 5, и их индексов."""
-    print("Функция в разработке.")
+    items = multiples_of_five(matrix)
+    if items:
+        print("Элементы, кратные 5, и их индексы:")
+        for i, j, value in items:
+            print(f"  [{i}][{j}] = {value}")
+    else:
+        print("Элементов, кратных 5, в массиве нет.")
 
 
 def show_rows_and_cols_sums(matrix):
