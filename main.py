@@ -4,6 +4,9 @@
 Функции варианта (приложение А): 3, 5, 6, 22, 15.
 """
 
+from functions import (
+    negative_indices,
+)
 from matrix import create_auto, create_manual, print_matrix, read_int
 
 MENU = """
@@ -60,7 +63,12 @@ def view_array(state):
 
 def show_negative_indices(matrix):
     """Функция 3: вывод индексов отрицательных элементов."""
-    print("Функция в разработке.")
+    indices = negative_indices(matrix)
+    if indices:
+        print("Индексы отрицательных элементов [строка][столбец]:")
+        print("  " + ", ".join(f"[{i}][{j}]" for i, j in indices))
+    else:
+        print("Отрицательных элементов в массиве нет.")
 
 
 def show_multiples_of_five(matrix):
