@@ -38,3 +38,16 @@ def create_auto(rows, cols):
         [random.randint(MIN_VALUE, MAX_VALUE) for _ in range(cols)]
         for _ in range(rows)
     ]
+
+
+def print_matrix(matrix):
+    """Выводит массив на экран с номерами строк и столбцов."""
+    cols = len(matrix[0])
+    width = max(len(str(value)) for row in matrix for value in row)
+    width = max(width, len(str(cols - 1)))
+    label = len(str(len(matrix) - 1))
+    print(" " * (label + 3) + " ".join(str(j).rjust(width) for j in range(cols)))
+    print(" " * (label + 1) + "+" + "-" * ((width + 1) * cols))
+    for i, row in enumerate(matrix):
+        values = " ".join(str(value).rjust(width) for value in row)
+        print(f"{str(i).rjust(label)} | {values}")
