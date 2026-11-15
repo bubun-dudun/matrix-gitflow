@@ -7,6 +7,7 @@
 from functions import (
     multiples_of_five,
     negative_indices,
+    rows_and_cols_sums,
 )
 from matrix import create_auto, create_manual, print_matrix, read_int
 
@@ -85,7 +86,13 @@ def show_multiples_of_five(matrix):
 
 def show_rows_and_cols_sums(matrix):
     """Функция 6: вывод сумм строк и столбцов."""
-    print("Функция в разработке.")
+    row_sums, col_sums = rows_and_cols_sums(matrix)
+    print("Суммы элементов строк:")
+    for i, total in enumerate(row_sums):
+        print(f"  строка {i}: {total}")
+    print("Суммы элементов столбцов:")
+    for j, total in enumerate(col_sums):
+        print(f"  столбец {j}: {total}")
 
 
 def show_sum_even(matrix):
