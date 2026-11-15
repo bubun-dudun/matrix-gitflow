@@ -8,6 +8,7 @@ from functions import (
     multiples_of_five,
     negative_indices,
     rows_and_cols_sums,
+    subtract_last_row,
     sum_even,
 )
 from matrix import create_auto, create_manual, print_matrix, read_int
@@ -103,7 +104,13 @@ def show_sum_even(matrix):
 
 def show_subtract_last_row(matrix):
     """Функция 15: вычитание последней строки из остальных."""
-    print("Функция в разработке.")
+    print("Исходный массив:")
+    print_matrix(matrix)
+    if len(matrix) < 2:
+        print("В массиве одна строка - вычитать не из чего, массив не меняется.")
+        return
+    print("Результат (из каждой строки, кроме последней, вычтена последняя):")
+    print_matrix(subtract_last_row(matrix))
 
 
 FUNCTION_ITEMS = (

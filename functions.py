@@ -34,3 +34,16 @@ def rows_and_cols_sums(matrix):
 def sum_even(matrix):
     """Функция 22. Возвращает сумму всех чётных элементов массива."""
     return sum(value for row in matrix for value in row if value % 2 == 0)
+
+
+def subtract_last_row(matrix):
+    """Функция 15. Поэлементно вычитает последнюю строку из всех строк,
+    кроме последней. Возвращает новый массив, исходный не изменяется.
+    """
+    last_row = matrix[-1]
+    result = [
+        [value - last for value, last in zip(row, last_row)]
+        for row in matrix[:-1]
+    ]
+    result.append(list(last_row))
+    return result
