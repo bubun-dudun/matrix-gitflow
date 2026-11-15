@@ -8,6 +8,7 @@ from functions import (
     multiples_of_five,
     negative_indices,
     rows_and_cols_sums,
+    sum_even,
 )
 from matrix import create_auto, create_manual, print_matrix, read_int
 
@@ -97,7 +98,7 @@ def show_rows_and_cols_sums(matrix):
 
 def show_sum_even(matrix):
     """Функция 22: вывод суммы чётных элементов."""
-    print("Функция в разработке.")
+    print(f"Сумма всех чётных элементов массива: {sum_even(matrix)}")
 
 
 def show_subtract_last_row(matrix):
