@@ -58,9 +58,74 @@ def view_array(state):
     print_matrix(state["matrix"])
 
 
+def show_negative_indices(matrix):
+    """Функция 3: вывод индексов отрицательных элементов."""
+    print("Функция в разработке.")
+
+
+def show_multiples_of_five(matrix):
+    """Функция 5: вывод элементов, кратных 5, и их индексов."""
+    print("Функция в разработке.")
+
+
+def show_rows_and_cols_sums(matrix):
+    """Функция 6: вывод сумм строк и столбцов."""
+    print("Функция в разработке.")
+
+
+def show_sum_even(matrix):
+    """Функция 22: вывод суммы чётных элементов."""
+    print("Функция в разработке.")
+
+
+def show_subtract_last_row(matrix):
+    """Функция 15: вычитание последней строки из остальных."""
+    print("Функция в разработке.")
+
+
+FUNCTION_ITEMS = (
+    ("а", "Индексы отрицательных элементов массива (функция 3)", show_negative_indices),
+    ("б", "Элементы массива, кратные 5, и их индексы (функция 5)", show_multiples_of_five),
+    ("в", "Сумма элементов каждого столбца и каждой строки (функция 6)", show_rows_and_cols_sums),
+    ("г", "Сумма всех чётных элементов массива (функция 22)", show_sum_even),
+    ("д", "Вычесть последнюю строку из всех строк, кроме последней (функция 15)", show_subtract_last_row),
+)
+
+# Чтобы пункты можно было выбрать и в английской раскладке.
+LATIN_TO_CYRILLIC = {"a": "а", "b": "б", "v": "в", "g": "г", "d": "д", "e": "е"}
+
+
+def wait_back():
+    """Показывает пункт «Назад» и ждёт, пока пользователь его выберет."""
+    while True:
+        print("\n0. Назад")
+        if input("Выберите пункт: ").strip() == "0":
+            return
+        print("Ошибка: для возврата введите 0.")
+
+
 def functions_menu(state):
-    """Пункт 4. Выполнение функций."""
-    print("Пункт в разработке.")
+    """Пункт 4. Выполнение функций (пункты а-е)."""
+    if state["matrix"] is None:
+        print("Сначала создайте массив (пункт 2).")
+        return
+    while True:
+        print("\n--- Выполнение функций ---")
+        for letter, description, _ in FUNCTION_ITEMS:
+            print(f"{letter}) {description}")
+        print("е) Назад")
+        choice = input("Выберите пункт (а-е): ").strip().lower()
+        choice = LATIN_TO_CYRILLIC.get(choice, choice)
+        if choice == "е":
+            return
+        for letter, _, handler in FUNCTION_ITEMS:
+            if choice == letter:
+                print()
+                handler(state["matrix"])
+                wait_back()
+                break
+        else:
+            print("Ошибка: нет такого пункта. Введите букву от а до е.")
 
 
 def main():
