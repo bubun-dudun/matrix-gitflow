@@ -4,7 +4,7 @@
 Функции варианта (приложение А): 3, 5, 6, 22, 15.
 """
 
-from matrix import read_int
+from matrix import create_auto, create_manual, read_int
 
 MENU = """
 ========== ГЛАВНОЕ МЕНЮ ==========
@@ -26,7 +26,26 @@ def input_size(state):
 
 def create_array(state):
     """Пункт 2. Создание массива: вручную, автоматически, назад."""
-    print("Пункт в разработке.")
+    if state["rows"] is None:
+        print("Сначала задайте размер массива (пункт 1).")
+        return
+    while True:
+        print("\n--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите пункт: ").strip()
+        if choice == "1":
+            state["matrix"] = create_manual(state["rows"], state["cols"])
+            print("Массив создан.")
+            return
+        if choice == "2":
+            state["matrix"] = create_auto(state["rows"], state["cols"])
+            print("Массив заполнен случайными числами от 0 до 100.")
+            return
+        if choice == "3":
+            return
+        print("Ошибка: нет такого пункта. Введите 1, 2 или 3.")
 
 
 def view_array(state):
