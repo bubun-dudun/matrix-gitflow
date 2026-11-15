@@ -22,3 +22,10 @@ def multiples_of_five(matrix):
         for j, value in enumerate(row)
         if value % 5 == 0
     ]
+
+
+def rows_and_cols_sums(matrix):
+    """Функция 6. Возвращает суммы элементов каждой строки и каждого столбца."""
+    row_sums = [sum(row) for row in matrix]
+    col_sums = [sum(column) for column in zip(*matrix)]
+    return row_sums, col_sums
