@@ -4,7 +4,7 @@
 Функции варианта (приложение А): 3, 5, 6, 22, 15.
 """
 
-from matrix import create_auto, create_manual, read_int
+from matrix import create_auto, create_manual, print_matrix, read_int
 
 MENU = """
 ========== ГЛАВНОЕ МЕНЮ ==========
@@ -50,7 +50,12 @@ def create_array(state):
 
 def view_array(state):
     """Пункт 3. Просмотр созданного массива."""
-    print("Пункт в разработке.")
+    print("\n--- Просмотр массива ---")
+    if state["matrix"] is None:
+        print("Массив ещё не создан (пункт 2).")
+        return
+    print(f"Размер: {state['rows']} x {state['cols']}")
+    print_matrix(state["matrix"])
 
 
 def functions_menu(state):
