@@ -1,5 +1,10 @@
 """Вспомогательные функции: ввод чисел, создание и вывод массива."""
 
+import random
+
+MIN_VALUE = 0
+MAX_VALUE = 100
+
 
 def read_int(prompt, min_value=None):
     """Запрашивает у пользователя целое число, пока ввод не будет корректным."""
@@ -14,3 +19,22 @@ def read_int(prompt, min_value=None):
             print(f"Ошибка: число должно быть не меньше {min_value}.")
             continue
         return value
+
+
+def create_manual(rows, cols):
+    """Ручной ввод: пользователь вводит каждый элемент, видя его индекс."""
+    matrix = []
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            row.append(read_int(f"Элемент [{i}][{j}] = "))
+        matrix.append(row)
+    return matrix
+
+
+def create_auto(rows, cols):
+    """Автоматическое заполнение случайными целыми числами от 0 до 100."""
+    return [
+        [random.randint(MIN_VALUE, MAX_VALUE) for _ in range(cols)]
+        for _ in range(rows)
+    ]
