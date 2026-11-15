@@ -29,3 +29,8 @@ def rows_and_cols_sums(matrix):
     row_sums = [sum(row) for row in matrix]
     col_sums = [sum(column) for column in zip(*matrix)]
     return row_sums, col_sums
+
+
+def sum_even(matrix):
+    """Функция 22. Возвращает сумму всех чётных элементов массива."""
+    return sum(value for row in matrix for value in row if value % 2 == 0)
